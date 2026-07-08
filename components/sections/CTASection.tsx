@@ -4,8 +4,9 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
+import NoiseOverlay from "@/components/ui/NoiseOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
-import { CTA, EVENT } from "@/lib/event-data";
+import { CTA, TICKET_URL } from "@/lib/event-data";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
 export default function CTASection() {
@@ -24,6 +25,7 @@ export default function CTASection() {
       ref={sectionRef}
       className="relative isolate overflow-hidden bg-gradient-to-br from-royal via-royal-deep to-ink py-24 sm:py-32"
     >
+      <NoiseOverlay />
       <motion.div
         className="pointer-events-none absolute -left-24 -top-16 z-decor h-[380px] w-[380px]"
         style={{ y: blobOneY }}
@@ -58,7 +60,7 @@ export default function CTASection() {
         </p>
 
         <MagneticButton
-          href={EVENT.ticketUrl}
+          href={TICKET_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-9 inline-flex items-center justify-center rounded-full bg-azure px-10 py-4 text-base font-semibold text-ink"
@@ -66,7 +68,7 @@ export default function CTASection() {
           {CTA.ctaLabel}
         </MagneticButton>
 
-        <p className="mt-4 text-xs font-medium text-white/40">Secure checkout via tix.africa</p>
+        <p className="mt-4 text-xs font-medium text-white/40">Secure checkout via the official Selar page</p>
       </div>
     </section>
   );

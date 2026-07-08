@@ -1,171 +1,163 @@
 // Single source of truth for MBSB 2.0 site content.
 // Spelling/data fixes belong here, not in individual section components.
 
+// PENDING CAST CONFIRMATION, replace with the official MBSB Selar store URL.
+export const TICKET_URL = "https://selar.com";
+
 export const EVENT = {
   name: "Mainland Business Strategy Bootcamp",
   edition: "MBSB 2.0",
-  theme: "Acres of Diamond",
   datesLong: "Thursday 5th and Friday 6th November 2026",
   datesShort: "November 5 and 6, 2026",
   time: "9:30AM to 4:30PM daily",
-  venue: "The Zone, Gbagada, Lagos",
-  ticketUrl: "https://tix.africa/mbsb",
+  venue: "Ruby Hall, The Zone, Gbagada, Lagos",
   countdownTarget: "2026-11-05T09:30:00+01:00",
   convenerName: "Babajide Benson",
   organiser: "Mainland Bootcamp and CAST PR",
 };
 
 export const METADATA = {
-  title: "MBSB 2.0 | Mainland Business Strategy Bootcamp | Acres of Diamond",
+  title: "MBSB 2.0 | Mainland Business Strategy Bootcamp | November 2026",
   description:
-    "A 2-day strategy masterclass for business owners, entrepreneurs and mid-senior managers. November 5 and 6, 2026, The Zone, Gbagada, Lagos.",
+    "A 2-day strategy masterclass on Scaling, Operations, Strategy, and Governance for business owners, entrepreneurs and mid-senior managers. November 5 and 6, 2026, Ruby Hall, The Zone, Gbagada, Lagos.",
 };
 
 export const HERO = {
-  eyebrow: "Acres of Diamond",
-  headline: "Mainland Business Strategy Bootcamp",
-  subline:
-    "Thursday 5th and Friday 6th November 2026. The Zone, Gbagada, Lagos. 9:30AM to 4:30PM daily.",
-  ctaLabel: "Secure Your Seat",
+  pillDate: "Nov 5-6, 2026",
+  pillVenue: "Ruby Hall, Lagos",
+  headlineLine1: "Build a Business",
+  headlineLine2: "That Scales and Lasts",
+  subline: "Scaling. Operations. Strategy. Governance.",
+  ctaLabel: "Get Early Bird Access",
 };
 
 export const STATS = [
   { value: "2", label: "Days" },
-  { value: "10", label: "Faculty Experts" },
-  { value: "1", label: "Convener" },
+  { value: "4", label: "Pillars" },
+  { value: "1", label: "Pitch Competition" },
   { value: "1", label: "Blueprint" },
 ];
 
+// PENDING CAST CONFIRMATION, drafted copy.
 export const ABOUT = {
-  body: "The Mainland Business Strategy Bootcamp (MBSB) is a 2-day strategy masterclass designed for business owners, entrepreneurs and mid-senior managers. It is curated to help you find the Acres of Diamond: the untapped wealth and potential already within your business, your sector and its operating environment. Over two days, MBSB will provide the actionable blueprint you need to rethink your business model and prepare for major shifts, like the 2026 tax law.",
+  title: "Built for Operators Who Are Ready to Scale",
+  body: "The Mainland Business Strategy Bootcamp (MBSB) is a 2-day strategy masterclass for business owners, entrepreneurs and mid-senior managers. MBSB 2.0 is built around four pillars: Scaling, Operations, Strategy, and Governance. Over two days at Ruby Hall, The Zone, you will work through the systems that take a business from founder-run to built-to-last, guided by leaders who have done it at national scale.",
   checklistTitle: "You will learn how to:",
   checklist: [
-    "Secure your business legally and financially against upcoming tax and compliance changes.",
-    "Systemize your operations to scale from local success to national distribution.",
-    "Master AI and digital tools to future-proof your sales and efficiency.",
-    "Attract, retain, and inspire the talent that drives execution.",
+    "Scale beyond the founder: distribution, capital readiness, and growth systems.",
+    "Run tighter operations: processes, talent, and performance that hold at volume.",
+    "Sharpen strategy: position your business for macro-economic shifts and new market realities.",
+    "Institutionalize governance: legal structure, compliance, and boards that protect the business.",
   ],
 };
 
-export const TOPICS: string[] = [
-  "Artificial Intelligence",
-  "Digitization",
-  "HR and Performance Management",
-  "Innovation",
-  "Legal",
-  "Operations",
-  "Personal and Professional Branding",
-  "Sales and Marketing",
-  "Social Media",
-  "Taxation",
+export type Pillar = {
+  index: string;
+  name: string;
+  line: string;
+};
+
+// PENDING CAST CONFIRMATION on the supporting lines.
+export const PILLARS: Pillar[] = [
+  { index: "01", name: "Scaling", line: "Growth systems, market expansion, and capital readiness." },
+  { index: "02", name: "Operations", line: "Process, performance management, and high-performing talent." },
+  { index: "03", name: "Strategy", line: "Positioning, sales, and digital transformation." },
+  { index: "04", name: "Governance", line: "Legal structure, compliance, and institutional discipline." },
 ];
 
-export type Speaker = {
+export type SpeakerCategory =
+  | "Keynote"
+  | "Enterprise Scale"
+  | "Corporate Governance"
+  | "Finance and Capital"
+  | "Talent and HR"
+  | "Digital Transformation"
+  | "Sales and Growth";
+
+export type Speaker2026 = {
+  category: SpeakerCategory;
+  confirmed: false;
+} | {
+  category: SpeakerCategory;
+  confirmed: true;
   name: string;
   photo: string;
   talk: string;
-  bio: string;
+  linkedinUrl?: string;
 };
 
-export const SPEAKERS: Speaker[] = [
-  {
-    name: "Lampe Omoyele",
-    photo: "lampe-omoyele.jpg",
-    talk: "Brand and Standout",
-    bio: "Brand manager extraordinaire, Author of Memoirs of A Brand Manager",
-  },
-  {
-    name: "Dr. Adeyinka Hassan",
-    photo: "adeyinka-hassan.jpg",
-    talk: "Legal Proofing Your Business",
-    bio: "Barrister and Solicitor, Corporate Governance and Compliance Expert",
-  },
-  {
-    name: "Tolulope Olorundero",
-    photo: "tolulope-olorundero.jpg",
-    talk: "LinkedIn Optimisation",
-    bio: "B2B Communications and LinkedIn Optimization Expert",
-  },
-  {
-    name: "Adeniyi Bamgboye",
-    photo: "adeniyi-bamgboye.jpg",
-    talk: "Nigeria 2026 Tax Reform",
-    bio: "Finance and Tax Professional, Weekly BusinessDay columnist",
-  },
-  {
-    name: "Kemi Shonubi",
-    photo: "kemi-shonubi.jpg",
-    talk: "Hire Right, Retain Well",
-    bio: "Award-winning HR Leader and Board Advisor on People and Strategy",
-  },
-  {
-    name: "Chukwudi Ezugwu",
-    photo: "chukwudi-ezugwu.jpg",
-    talk: "Take Your Social Media Seriously",
-    bio: "Social Media Buff and Host of The Honest Bunch Podcast",
-  },
-  {
-    name: "Joseph Edgar",
-    photo: "joseph-edgar.jpg",
-    talk: "Winning with Sales",
-    bio: "Investment Banker and Lead Faculty of the annual Sales Masterclass",
-  },
-  {
-    name: "Adebimpe Osanyituyi",
-    photo: "adebimpe-osanyituyi.jpg",
-    talk: "Cracking the Operations Code",
-    bio: "Founder of Dios Dlite, 2024 Top 100 Fastest Growing SME Leader",
-  },
-  {
-    name: "Olusegun Enitan Dada",
-    photo: "olusegun-enitan-dada.jpg",
-    talk: "Digitize It",
-    bio: "Entrepreneur, FinTech Bro, and Founder of IT Horizon",
-  },
-  {
-    name: "Lanre Bamsata",
-    photo: "lanre-bamsata.jpg",
-    talk: "AI for Business",
-    bio: "Technology strategist and Founder of Optimus AI Labs",
-  },
+// The 2026 lineup is unconfirmed. Flip an entry to confirmed: true (with name,
+// photo, talk, optional linkedinUrl) the moment a speaker signs off, and the
+// card renders as a full speaker card automatically.
+export const SPEAKERS_2026: Speaker2026[] = [
+  { category: "Keynote", confirmed: false },
+  { category: "Keynote", confirmed: false },
+  { category: "Enterprise Scale", confirmed: false },
+  { category: "Corporate Governance", confirmed: false },
+  { category: "Finance and Capital", confirmed: false },
+  { category: "Talent and HR", confirmed: false },
+  { category: "Digital Transformation", confirmed: false },
+  { category: "Sales and Growth", confirmed: false },
 ];
+
+export const SPEAKERS_2026_COPY = {
+  title: "The 2026 Faculty Is Being Assembled",
+  subtitle: "Leaders who have built and governed at national scale. Announced one by one.",
+  note: "First speakers announced soon.",
+};
+
+export const FACULTY_2025 = {
+  title: "The 2025 Faculty",
+  note: "MBSB 1.0 brought together ten leading practitioners across brand, legal, tax, HR, sales, operations, and AI.",
+  members: [
+    { name: "Lampe Omoyele", photo: "lampe-omoyele.jpg" },
+    { name: "Dr. Adeyinka Hassan", photo: "adeyinka-hassan.jpg" },
+    { name: "Tolulope Olorundero", photo: "tolulope-olorundero.jpg" },
+    { name: "Adeniyi Bamgboye", photo: "adeniyi-bamgboye.jpg" },
+    { name: "Kemi Shonubi", photo: "kemi-shonubi.jpg" },
+    { name: "Chukwudi Ezugwu", photo: "chukwudi-ezugwu.jpg" },
+    { name: "Joseph Edgar", photo: "joseph-edgar.jpg" },
+    { name: "Adebimpe Osanyituyi", photo: "adebimpe-osanyituyi.jpg" },
+    { name: "Olusegun Enitan Dada", photo: "olusegun-enitan-dada.jpg" },
+    { name: "Lanre Bamsata", photo: "lanre-bamsata.jpg" },
+  ],
+};
 
 export type AgendaSession = {
   time: string;
   title: string;
-  speaker: string;
 };
 
-// PENDING CAST CONFIRMATION: session times and order are placeholders.
+// PENDING CAST CONFIRMATION, structure from the client workplan, session
+// details follow speaker confirmations.
 export const AGENDA: { label: string; sessions: AgendaSession[] }[] = [
   {
     label: "Day 1",
     sessions: [
-      { time: "9:30AM", title: "Registration and Welcome", speaker: "" },
-      { time: "10:00AM", title: "Brand and Standout", speaker: "Lampe Omoyele" },
-      { time: "11:15AM", title: "Legal Proofing Your Business", speaker: "Dr. Adeyinka Hassan" },
-      { time: "12:30PM", title: "Nigeria 2026 Tax Reform", speaker: "Adeniyi Bamgboye" },
-      { time: "1:30PM", title: "Lunch and Networking", speaker: "" },
-      { time: "2:30PM", title: "Hire Right, Retain Well", speaker: "Kemi Shonubi" },
-      { time: "3:30PM", title: "Take Your Social Media Seriously", speaker: "Chukwudi Ezugwu" },
+      { time: "9:30AM", title: "Registration and Welcome" },
+      { time: "10:00AM", title: "Opening Keynote" },
+      { time: "11:30AM", title: "Masterclass Block: Scaling" },
+      { time: "1:00PM", title: "Lunch and Networking" },
+      { time: "2:00PM", title: "Masterclass Block: Operations" },
+      { time: "3:30PM", title: "Panel and Q&A" },
+      { time: "4:30PM", title: "Close of Day 1" },
     ],
   },
   {
     label: "Day 2",
     sessions: [
-      { time: "9:30AM", title: "Day 2 Kickoff", speaker: "" },
-      { time: "10:00AM", title: "Winning with Sales", speaker: "Joseph Edgar" },
-      { time: "11:15AM", title: "Cracking the Operations Code", speaker: "Adebimpe Osanyituyi" },
-      { time: "12:30PM", title: "Digitize It", speaker: "Olusegun Enitan Dada" },
-      { time: "1:30PM", title: "Lunch and Networking", speaker: "" },
-      { time: "2:30PM", title: "AI for Business", speaker: "Lanre Bamsata" },
-      { time: "3:30PM", title: "LinkedIn Optimisation", speaker: "Tolulope Olorundero" },
-      { time: "4:15PM", title: "Closing: Your Acres of Diamond Blueprint", speaker: "Babajide Benson" },
+      { time: "9:30AM", title: "Day 2 Kickoff" },
+      { time: "10:00AM", title: "Keynote" },
+      { time: "11:30AM", title: "Masterclass Block: Strategy" },
+      { time: "1:00PM", title: "Lunch and Networking" },
+      { time: "2:00PM", title: "Masterclass Block: Governance" },
+      { time: "3:00PM", title: "Pitch Competition" },
+      { time: "4:00PM", title: "Sponsor Spotlights and Closing Remarks" },
     ],
   },
 ];
 
-export const AGENDA_NOTE = "Draft schedule. Final session times will be confirmed closer to the event.";
+export const AGENDA_NOTE = "Draft outline. Full sessions announced with the faculty.";
 
 export const GALLERY = {
   title: "Inside MBSB 1.0",
@@ -176,9 +168,9 @@ export const GALLERY = {
   placeholderCount: 6,
 };
 
+// PENDING CAST CONFIRMATION
 export const CONVENER = {
-  quote:
-    "Join us to get the high-level blueprint you need to transform your vision into an Acre of Diamond: a resilient, profitable, and scalable enterprise.",
+  quote: "MBSB 2.0 is where serious operators come to build businesses that outlast them.",
   name: "Babajide Benson",
   title: "Convener",
   photo: "babajide-benson.jpg",
@@ -188,57 +180,52 @@ export type TicketTier = {
   name: string;
   price: string;
   featured: boolean;
+  badge?: string;
+  ctaLabel: string;
   benefits: string[];
 };
 
-// PENDING CAST CONFIRMATION: ticket benefits below.
-export const TICKETS: TicketTier[] = [
-  {
-    name: "Executive",
-    price: "49,999",
-    featured: false,
-    benefits: [
-      "Full access to both bootcamp days",
-      "All 10 faculty sessions",
-      "Lunch and refreshments daily",
-      "Certificate of participation",
-    ],
-  },
-  {
-    name: "Premium",
-    price: "99,999",
-    featured: true,
-    benefits: [
-      "Everything in Executive",
-      "Front-row priority seating",
-      "Exclusive networking session with the faculty and convener",
-      "Bootcamp resource pack and templates",
-    ],
-  },
+const TICKET_BENEFITS = [
+  "Full access to both bootcamp days",
+  "All keynotes, masterclasses, and the pitch competition",
+  "Executive workbook and delegate kit",
+  "Certificate of Attendance",
+  "Compiled speaker slides after the event",
 ];
 
-export const SPONSOR_PARTNERS: string[] = [
-  "CAST",
-  "City 105.1 FM",
-  "Enterprise CEO",
-  "Mainland 98.3 FM",
-  "TVC Communications",
-  "Barnash and Edgar Consulting",
+// PENDING CAST CONFIRMATION, pricing per client workplan, awaiting explicit sign-off.
+export const TICKETS: TicketTier[] = [
+  {
+    name: "Early Bird",
+    price: "80,000",
+    featured: true,
+    badge: "Save NGN 20,000",
+    ctaLabel: "Get Early Bird Access",
+    benefits: TICKET_BENEFITS,
+  },
+  {
+    name: "Regular",
+    price: "100,000",
+    featured: false,
+    ctaLabel: "Register at Regular Rate",
+    benefits: TICKET_BENEFITS,
+  },
 ];
 
 export const SPONSOR_PANEL = {
   title: "Partner With MBSB 2.0",
-  body: "Put your brand in front of hundreds of ambitious business owners, entrepreneurs, and decision makers over two days.",
+  body: "Put your brand in front of hundreds of ambitious business owners, entrepreneurs, and decision makers across two days in Lagos, with media coverage across radio and TV.",
   ctaLabel: "Become a Sponsor",
   // PENDING CAST CONFIRMATION: interim contact below. REPLACE WITH REAL EMAIL IF YOU HAVE IT.
   ctaHref: "mailto:info@castpr.com.ng",
+  note: "Sponsorship and media partners announced soon.",
 };
 
+// PENDING CAST CONFIRMATION on the headline copy.
 export const CTA = {
-  headline: "Ready to Find Your Acres of Diamond?",
-  subline:
-    "Two days. Ten experts. One blueprint for a resilient, profitable, and scalable enterprise.",
-  ctaLabel: "Get Your Ticket Now",
+  headline: "Build a Business That Scales and Lasts.",
+  subline: "Two days in Lagos. Scaling, Operations, Strategy, and Governance.",
+  ctaLabel: "Get Early Bird Access",
 };
 
 export const FOOTER = {
@@ -255,12 +242,12 @@ export const FAQS: FAQItem[] = [
   {
     question: "Is this event online or in-person?",
     answer:
-      "MBSB 2.0 is fully in-person at The Zone, Gbagada, Lagos. The bootcamp format depends on live interaction, workshops, and networking in the room.",
+      "MBSB 2.0 is fully in-person at Ruby Hall, The Zone, Gbagada, Lagos. The bootcamp format depends on live interaction, workshops, and networking in the room.",
   },
   {
     question: "What is included in my ticket?",
     answer:
-      "Every ticket covers full access to both days, all 10 faculty sessions, and lunch and refreshments daily. Premium adds priority seating, a networking session with the faculty and convener, and the bootcamp resource pack.",
+      "Every ticket covers full access to both days, all keynotes and masterclasses, the pitch competition, the executive workbook and delegate kit, and a Certificate of Attendance. Compiled speaker slides are shared with all verified participants after the event.",
   },
   {
     question: "Can I get a refund if I cannot attend?",
@@ -282,6 +269,6 @@ export const FAQS: FAQItem[] = [
   {
     question: "How do I register?",
     answer:
-      "Registration is at tix.africa/mbsb. Choose your tier, complete payment, and your confirmation arrives by email.",
+      "Registration is on the official MBSB Selar page. Choose Early Bird or Regular, complete payment, and your confirmation arrives by email.",
   },
 ];

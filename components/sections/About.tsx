@@ -8,6 +8,7 @@ const INFO_ROW = [
   { label: "Venue", value: EVENT.venue },
 ];
 
+// PENDING CAST CONFIRMATION, drafted copy.
 export default function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-white py-24 sm:py-32">
@@ -19,7 +20,7 @@ export default function About() {
       <div className="container-content relative z-content grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div>
           <RevealHeading className="max-w-xl text-balance font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
-            The diamonds were never somewhere else.
+            {ABOUT.title}
           </RevealHeading>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/70">
             {ABOUT.body}

@@ -19,8 +19,8 @@ const config: Config = {
         mist: "#B8C6EE",
       },
       fontFamily: {
-        display: ["var(--font-barlow-condensed)", "sans-serif"],
-        body: ["var(--font-poppins)", "sans-serif"],
+        display: ["var(--font-archivo)", "sans-serif"],
+        body: ["var(--font-inter)", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

@@ -1,6 +1,7 @@
+// PENDING CAST CONFIRMATION, pricing per client workplan, awaiting explicit sign-off.
 import MagneticButton from "@/components/ui/MagneticButton";
 import RevealHeading from "@/components/ui/RevealHeading";
-import { EVENT, TICKETS } from "@/lib/event-data";
+import { TICKET_URL, TICKETS } from "@/lib/event-data";
 
 export default function Tickets() {
   return (
@@ -11,8 +12,8 @@ export default function Tickets() {
             Secure your seat.
           </RevealHeading>
           <p className="mt-4 text-pretty leading-relaxed text-ink/60">
-            Tickets are sold and processed securely via tix.africa. Choose the tier that fits how
-            deep you want to go.
+            Tickets are sold and processed securely via the official MBSB Selar page. Register
+            early to lock in the lower rate.
           </p>
         </div>
 
@@ -20,15 +21,15 @@ export default function Tickets() {
           {TICKETS.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col rounded-[28px] p-8 ${
+              className={`relative flex flex-col rounded-[28px] border border-[rgba(0,168,255,0.2)] p-8 ${
                 tier.featured
                   ? "bg-royal text-white shadow-[0_32px_70px_-28px_rgba(13,31,110,0.5)]"
-                  : "bg-white text-ink ring-1 ring-ink/[0.08]"
+                  : "bg-white text-ink"
               }`}
             >
-              {tier.featured && (
+              {tier.badge && (
                 <span className="absolute -top-3 left-8 rounded-full bg-azure px-3.5 py-1 text-xs font-semibold text-ink">
-                  Best Value
+                  {tier.badge}
                 </span>
               )}
 
@@ -60,14 +61,14 @@ export default function Tickets() {
               </ul>
 
               <MagneticButton
-                href={EVENT.ticketUrl}
+                href={TICKET_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold ${
                   tier.featured ? "bg-azure text-ink" : "bg-ink text-white"
                 }`}
               >
-                Get {tier.name} Ticket
+                {tier.ctaLabel}
               </MagneticButton>
             </div>
           ))}

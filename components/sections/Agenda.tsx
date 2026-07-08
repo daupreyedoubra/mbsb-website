@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import NoiseOverlay from "@/components/ui/NoiseOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import { AGENDA, AGENDA_NOTE } from "@/lib/event-data";
 
@@ -25,6 +26,7 @@ export default function Agenda() {
 
   return (
     <section id="agenda" className="relative overflow-hidden bg-royal-deep py-24 sm:py-32">
+      <NoiseOverlay />
       <div
         className="blob-alt pointer-events-none absolute -right-32 bottom-0 z-decor h-[380px] w-[380px] bg-royal/40 blur-3xl"
         aria-hidden="true"
@@ -84,14 +86,9 @@ export default function Agenda() {
                   <span className="font-display text-lg font-semibold tabular-nums text-white/60">
                     {session.time}
                   </span>
-                  <div>
-                    <p className="font-display text-lg font-semibold tracking-tight text-white">
-                      {session.title}
-                    </p>
-                    {session.speaker && (
-                      <p className="mt-0.5 text-sm text-white/50">{session.speaker}</p>
-                    )}
-                  </div>
+                  <p className="font-display text-lg font-semibold tracking-tight text-white">
+                    {session.title}
+                  </p>
                 </motion.div>
               ))}
             </motion.div>

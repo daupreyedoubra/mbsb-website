@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Poppins } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 import { METADATA } from "@/lib/event-data";
 
-const barlowCondensed = Barlow_Condensed({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: ["700", "800", "900"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     "MBSB",
     "Mainland Business Strategy Bootcamp",
     "business masterclass Lagos",
-    "Acres of Diamond",
     "business strategy Nigeria",
   ],
   openGraph: {
@@ -58,8 +57,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${poppins.variable}`}>
-      <body className="bg-white font-body text-ink antialiased">
+    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
+      <body className="bg-white font-body text-ink antialiased pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

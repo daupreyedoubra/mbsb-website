@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { animate, useInView, useReducedMotion } from "framer-motion";
+import NoiseOverlay from "@/components/ui/NoiseOverlay";
 import { STATS } from "@/lib/event-data";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -58,6 +59,7 @@ export default function StatsBand() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-royal-deep/90" />
       </div>
+      <NoiseOverlay />
       <div
         className="dot-cluster pointer-events-none absolute inset-0 z-decor text-white/[0.04]"
         aria-hidden="true"
@@ -69,7 +71,7 @@ export default function StatsBand() {
             key={stat.label}
             className="flex flex-col gap-2 border-l-0 first:pl-0 lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0"
           >
-            <span className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <span className="font-display text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
               <CountUpValue value={stat.value} />
             </span>
             <span className="max-w-[20ch] text-sm leading-snug text-white/60">{stat.label}</span>

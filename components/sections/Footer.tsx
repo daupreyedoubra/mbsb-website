@@ -1,6 +1,6 @@
 import Image from "next/image";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { EVENT, FOOTER } from "@/lib/event-data";
+import { FOOTER, TICKET_URL } from "@/lib/event-data";
 
 export default function Footer() {
   return (
@@ -22,7 +22,7 @@ export default function Footer() {
         <p className="text-sm text-white/60">{FOOTER.organisedBy}</p>
 
         <MagneticButton
-          href={EVENT.ticketUrl}
+          href={TICKET_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded-full bg-azure px-6 py-2.5 text-sm font-semibold text-ink"
