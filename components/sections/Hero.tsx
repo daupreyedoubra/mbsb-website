@@ -162,9 +162,6 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: EASE, delay: 0.92 }}
             className="mt-12"
           >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-              Doors open in
-            </p>
             <CountdownTimer />
           </motion.div>
         </div>

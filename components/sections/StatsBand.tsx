@@ -65,11 +65,11 @@ export default function StatsBand() {
         aria-hidden="true"
       />
 
-      <div className="container-content relative z-content grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+      <div className="container-content relative z-content grid grid-cols-2 justify-center justify-items-center gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
         {STATS.map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col gap-2 border-l-0 first:pl-0 lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0"
+            className="flex flex-col items-center gap-2 text-center border-l-0 first:pl-0 lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0"
           >
             <span className="font-display text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
               <CountUpValue value={stat.value} />

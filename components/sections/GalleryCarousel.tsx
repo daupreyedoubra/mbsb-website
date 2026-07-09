@@ -97,7 +97,7 @@ export default function GalleryCarousel({ images, alt }: { images: string[]; alt
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto h-[260px] w-full max-w-5xl cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[380px]"
+      className="relative mx-auto h-[260px] w-full max-w-full overflow-hidden cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[380px] sm:max-w-5xl"
       style={{ perspective: 1200 }}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}

@@ -43,7 +43,7 @@ export default function Gallery() {
         </div>
 
         {existingPhotos.length > 0 ? (
-          <div className="mt-14">
+          <div className="mt-14 w-full max-w-full overflow-hidden">
             <GalleryCarousel
               images={existingPhotos.map((filename) => `/${GALLERY.folder}/${filename}`)}
               alt={`${GALLERY.title} highlight`}

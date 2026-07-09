@@ -41,7 +41,7 @@ export const STATS = [
 // PENDING CAST CONFIRMATION, drafted copy.
 export const ABOUT = {
   title: "Built for Operators Who Are Ready to Scale",
-  body: "The Mainland Business Strategy Bootcamp (MBSB) is a 2-day strategy masterclass for business owners, entrepreneurs and mid-senior managers. MBSB 2.0 is built around four pillars: Scaling, Operations, Strategy, and Governance. Over two days at Ruby Hall, The Zone, you will work through the systems that take a business from founder-run to built-to-last, guided by leaders who have done it at national scale.",
+  body: "The Mainland Business Strategy Bootcamp (MBSB) is a 2-day strategy masterclass for business owners, entrepreneurs and mid-senior managers. Over two days at Ruby Hall, The Zone, you will work through the systems that take a business from founder-run to built-to-last, guided by leaders who have done it at national scale.",
   checklistTitle: "You will learn how to:",
   checklist: [
     "Scale beyond the founder: distribution, capital readiness, and growth systems.",

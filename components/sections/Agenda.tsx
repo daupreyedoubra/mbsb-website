@@ -67,7 +67,7 @@ export default function Agenda() {
 
         <p className="mt-2 text-sm font-medium text-white/60">{AGENDA_NOTE}</p>
 
-        <div className="mt-10 min-h-[480px]">
+        <div className="mt-4 min-h-[480px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeDay}

@@ -16,7 +16,7 @@ import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/sections/Footer";
 import { publicFileExists } from "@/lib/assets";
 
-const PHOTO_BREAK_IMAGE = "images/gallery/mbsb-03.jpg";
+const PHOTO_BREAK_IMAGE = "images/gallery/mbsb-01.jpg";
 
 export default function Home() {
   const hasPhotoBreak = publicFileExists(PHOTO_BREAK_IMAGE);
@@ -29,12 +29,12 @@ export default function Home() {
         <StatsBand />
         <About />
         {hasPhotoBreak && <PhotoBreak imageSrc={`/${PHOTO_BREAK_IMAGE}`} />}
+        <Tickets />
         <Topics />
         <Speakers />
         <Agenda />
         <Gallery />
         <Convener />
-        <Tickets />
         <Sponsorship />
         <FAQ />
         <CTASection />

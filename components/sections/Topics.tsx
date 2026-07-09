@@ -20,13 +20,12 @@ export default function Topics() {
           {PILLARS.map((pillar) => (
             <div
               key={pillar.name}
-              className="flex flex-col gap-5 rounded-[28px] bg-white p-6 ring-1 ring-ink/[0.08] sm:p-8"
+              className="flex min-h-fit flex-col gap-5 rounded-[28px] border border-azure/20 bg-royal-deep p-6 sm:p-8"
             >
-              <span className="font-display text-sm font-semibold text-azure">{pillar.index}</span>
-              <h3 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+              <h3 className="break-words font-display text-xl font-extrabold tracking-tight text-white sm:text-3xl">
                 {pillar.name}
               </h3>
-              <p className="text-pretty leading-relaxed text-ink/60">{pillar.line}</p>
+              <p className="text-pretty leading-relaxed text-white/60">{pillar.line}</p>
             </div>
           ))}
         </div>
