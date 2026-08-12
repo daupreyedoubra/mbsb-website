@@ -86,24 +86,22 @@ export type Speaker2026 = {
   linkedinUrl?: string;
 };
 
-// The 2026 lineup is unconfirmed. Flip an entry to confirmed: true (with name,
-// photo, talk, optional linkedinUrl) the moment a speaker signs off, and the
-// card renders as a full speaker card automatically.
+// The 2026 lineup. Each speaker entry has name, photo, talk, and optional linkedinUrl.
 export const SPEAKERS_2026: Speaker2026[] = [
-  { category: "Keynote", confirmed: false },
-  { category: "Keynote", confirmed: false },
-  { category: "Enterprise Scale", confirmed: false },
-  { category: "Corporate Governance", confirmed: false },
-  { category: "Finance and Capital", confirmed: false },
-  { category: "Talent and HR", confirmed: false },
-  { category: "Digital Transformation", confirmed: false },
-  { category: "Sales and Growth", confirmed: false },
+  { category: "Keynote", confirmed: true, name: "Cosmas Maduka", photo: "cosmas-maduka.png", talk: "" },
+  { category: "Keynote", confirmed: true, name: "Gbenga Totoyi", photo: "gbenga-totoyi.png", talk: "" },
+  { category: "Enterprise Scale", confirmed: true, name: "Mrs. Audrey Ogbechie", photo: "audrey-ogbechie.png", talk: "" },
+  { category: "Corporate Governance", confirmed: true, name: "Mrs. Oluwatoyin Bakare", photo: "oluwatoyin-bakare.png", talk: "" },
+  { category: "Finance and Capital", confirmed: true, name: "Paul Onwuanibe", photo: "paul-onwuanibe.png", talk: "" },
+  { category: "Talent and HR", confirmed: true, name: "Reverend Sam Adeyemi", photo: "sam-adeyemi.png", talk: "" },
+  { category: "Digital Transformation", confirmed: true, name: "Tinuke Bosun-Okunsaga", photo: "tinuke-bosun-okunsaga.png", talk: "" },
+  { category: "Sales and Growth", confirmed: true, name: "Tricia Biz", photo: "tricia-biz.png", talk: "" },
 ];
 
 export const SPEAKERS_2026_COPY = {
-  title: "The 2026 Faculty Is Being Assembled",
-  subtitle: "Leaders who have built and governed at national scale. Announced one by one.",
-  note: "First speakers announced soon.",
+  title: "The 2026 Faculty",
+  subtitle: "Leaders who have built and governed at national scale.",
+  note: "More speakers to be announced.",
 };
 
 export const FACULTY_2025 = {
