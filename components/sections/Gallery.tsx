@@ -2,62 +2,6 @@ import { publicFileExists } from "@/lib/assets";
 import { GALLERY } from "@/lib/event-data";
 import Image from "next/image";
 
-// Define image layout types: "tall" = full height, "small" = floating thumbnail
-type ImageLayout = { type: "tall" | "small"; offset?: string };
-
-const imageLayouts: ImageLayout[] = [
-  { type: "tall" },
-  { type: "small", offset: "-translate-y-4" },
-  { type: "tall" },
-  { type: "small", offset: "translate-y-8" },
-  { type: "tall" },
-  { type: "small", offset: "-translate-y-6" },
-  { type: "tall" },
-  { type: "small", offset: "translate-y-4" },
-  { type: "tall" },
-  { type: "small", offset: "-translate-y-8" },
-  { type: "tall" },
-  { type: "small", offset: "translate-y-6" },
-];
-
-function GalleryImage({
-  src,
-  alt,
-  layout,
-  index,
-}: {
-  src: string;
-  alt: string;
-  layout: ImageLayout;
-  index: number;
-}) {
-  const isTall = layout.type === "tall";
-
-  return (
-    <div
-      className={`relative flex-shrink-0 ${layout.offset || ""} ${
-        isTall
-          ? "h-[280px] w-[200px] sm:h-[380px] sm:w-[280px]"
-          : "h-[160px] w-[120px] sm:h-[220px] sm:w-[160px]"
-      } ${!isTall ? "-ml-8 sm:-ml-12 z-10" : ""}`}
-    >
-      <div
-        className={`relative h-full w-full overflow-hidden rounded-3xl ${
-          !isTall ? "shadow-xl shadow-black/25" : ""
-        }`}
-      >
-        <Image
-          src={src}
-          alt={`${alt} ${index + 1}`}
-          fill
-          className="object-cover"
-          sizes={isTall ? "(max-width: 640px) 200px, 280px" : "(max-width: 640px) 120px, 160px"}
-        />
-      </div>
-    </div>
-  );
-}
-
 function CameraIcon() {
   return (
     <svg
@@ -103,17 +47,23 @@ export default function Gallery() {
       </div>
 
       {existingPhotos.length > 0 ? (
-        <div className="group relative w-full overflow-hidden py-4">
-          {/* Scrolling track */}
-          <div className="animate-gallery-scroll flex w-max items-center gap-4 pl-4 sm:gap-6 sm:pl-8">
+        <div className="group relative w-full overflow-hidden">
+          {/* Scrolling film strip */}
+          <div className="animate-gallery-scroll flex w-max gap-4">
             {duplicatedPhotos.map((filename, i) => (
-              <GalleryImage
+              <div
                 key={`${filename}-${i}`}
-                src={`/${GALLERY.folder}/${filename}`}
-                alt={`${GALLERY.title} highlight`}
-                layout={imageLayouts[i % imageLayouts.length]}
-                index={i % existingPhotos.length}
-              />
+                className="relative h-[400px] w-auto flex-shrink-0 overflow-hidden rounded-3xl"
+              >
+                <Image
+                  src={`/${GALLERY.folder}/${filename}`}
+                  alt={`${GALLERY.title} highlight ${(i % existingPhotos.length) + 1}`}
+                  width={600}
+                  height={400}
+                  className="h-full w-auto object-cover"
+                  sizes="(max-width: 640px) 300px, 600px"
+                />
+              </div>
             ))}
           </div>
         </div>
